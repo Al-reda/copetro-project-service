@@ -159,7 +159,7 @@ public class ProjectsController : ControllerBase
     private static ProjectDto ToDto(Project p) => new(
         p.Id, p.Title, p.Description, p.OwnerId, p.OwnerName,
         p.Status, p.Type, p.Progress,
-        p.Roles.Select(r => new RoleDto(r.Id, r.Title, r.Major, r.Skills, r.FilledByUserId, r.FilledByName)).ToList(),
+        p.Roles.OrderBy(r => r.Title).Select(r => new RoleDto(r.Id, r.Title, r.Major, r.Skills, r.FilledByUserId, r.FilledByName)).ToList(),
         p.Tasks.Count, p.CreatedAt
     );
 }
