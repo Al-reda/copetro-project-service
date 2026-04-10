@@ -1,0 +1,6 @@
+@CoPetroly.ProjectService_HostAddress = http://localhost:5229
+
+GET {{CoPetroly.ProjectService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
